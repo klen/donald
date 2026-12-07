@@ -289,6 +289,9 @@ class AMQPBackend(BaseBackend):
         )
 
     async def subscribe(self):
+        if not self.is_connected:
+            raise BackendNotReadyError
+
         queue = self.__queue__
 
         async def iter_tasks() -> AsyncIterator[TRunArgs]:

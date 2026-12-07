@@ -1,8 +1,18 @@
 from unittest.mock import MagicMock
 
+import pytest
 from aio_pika.abc import AbstractExchange
 
 from donald.backend import AMQPBackend
+from donald.utils import BackendNotReadyError
+
+
+async def test_amqp_subscribe_requires_connection():
+    """subscribe() before connect() raises BackendNotReadyError, not AttributeError."""
+    backend = AMQPBackend({})
+
+    with pytest.raises(BackendNotReadyError):
+        await backend.subscribe()
 
 
 def test_amqp_backend_accepts_default_exchange():
